@@ -140,3 +140,7 @@ In the blueprint made in Part 1, there are now some adjustments to make now that
 ![image](https://github.com/usenapati/Transfusion_VR/assets/35875002/a76169f9-c758-4a90-8e82-fde36f4ebff2)
 
 You'll also need to adjust the transforms of the slice plane and stab plane components. These are used for hit detection.
+
+![image](https://github.com/usenapati/Transfusion_VR/assets/35875002/d546ffdc-d7ed-4460-8c55-68be8effd1c4)
+
+After all these steps are taken, the new weapon is ready to test, adjust, and get feeling good. Good luck!
