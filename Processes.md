@@ -59,3 +59,84 @@ When you first create your branch, there is only a local copy. To get your branc
 * Pushing - This is you taking any new commits and sending them to the remote copy of the branch (creating that remote copy if necessary) - allowing your teammates to access the changes.
 
 \*Screenshots pending
+
+# Create a New Weapon Blueprint
+
+## Part 1 - The Blueprint Class
+
+### Create a new Blueprint Class
+
+Through your preferred method, create a new blueprint class. I would prefer that this blueprint live in the folder `Content>Transfusion>Blueprints>PlayerInteractibles>Weapons`.
+
+When creating the blueprint, choose the Weapon class as its parent.
+
+![image](https://github.com/usenapati/Transfusion_VR/assets/35875002/b6529162-96a6-48de-bd78-d06697d96e38)
+
+When it's created, you should see a number of inherited components related to sword logic.
+
+![image](https://github.com/usenapati/Transfusion_VR/assets/35875002/7af29816-d7c1-4659-aa7a-707313daf813)
+
+At this point, the new weapon will actually work. You can put it into a scene, pick it up, slice enemies with it, etc. There's just no power-up on it.
+
+### Overriding parent functions
+
+When working with this new blueprint class there'll be a lot of places that you can plug in to execute logic. 
+
+In the blueprint, find the "Override" button in the menu near the functions, and it'll open up a window with functions in parent classes that can be overridden.
+
+![image](https://github.com/usenapati/Transfusion_VR/assets/35875002/303854fa-4db7-4469-868f-acde7bf4eceb)
+
+### Create New Powerup Logic
+
+There's not a lot of tutorializing I can do here, each powerup is going to be specific to the weapon. I can at least provide relevant functions to override.
+* `UseMagic` - Activates when the powerup button is pressed while the player is holding a weapon
+* `ToggleMagicActive` - Happens when the weapon's magic toggles between active/inactive (ready to use/not ready to use)
+    * This function would best be used to trigger specific effects per weapon when the magic is ready
+
+You'll also probably want to create a new function to be used when whatever powerup you create runs out, then that function can be called on a timer.
+
+## Step 2 - The Model
+
+### Create and Import the model
+
+Use all the standard settings, bring in the static mesh like you would any other. Preferably this should live in its own folder under `Content>Transfusion>Models`.
+
+### Set up collision
+
+The default simple collision will likely not be good enough for the weapons, in previous cases it has made using the swords feel really clunky, with them colliding with things when they're not really touching them.
+
+To see this, in the mesh editor, check "Simple" under Collision
+
+![image](https://github.com/usenapati/Transfusion_VR/assets/35875002/dcc0fcd0-1f26-4770-affb-07565a19e6ea)
+
+For other static meshes, you could just set it to use the complex collision and it would be dandy (it not a little less efficient...). However, for a physics object, we can't use complex collision. So we need to set up a new simple collision.
+
+To do this, select the simple collision volume by clicking the wireframe created by viewing it earlier, and then hit delete.
+
+Now to get the new collision, click Collision in the top bar this time (different button than before) and select "Auto Convex Collision".
+
+![image](https://github.com/usenapati/Transfusion_VR/assets/35875002/cd946f86-ef9d-457f-a9be-48ccac3dcabb)
+
+This opens a small box with settings and an "Apply" button. I find the default settings to work fine. Click "Apply" and it should add a more accurate collision boundary around the mesh.
+
+![image](https://github.com/usenapati/Transfusion_VR/assets/35875002/7d3e1fa1-7cdf-46de-8f4f-c50b4556e4b4)
+
+### Add Sockets
+
+There are four necessary sockets used in the blueprints. 
+* GrabHandle - Socket in the location and rotation that the player will grab the handle of the weapon
+* GrabHandleLeft - Similar to the previous, but flipped so that the hand model will have the rotation of the left hand
+* CollisionStart - Socket at the very tip of a sword - used for detecting swing width
+* CollisionEnd - Socket at the hilt of a sword - partner to the previous
+
+Honestly, getting the positions and rotations right on these is a bit of a task. I would recommend copying over the positions from the main sword model, and adjusting from there.
+
+![image](https://github.com/usenapati/Transfusion_VR/assets/35875002/a63f8519-1467-47c1-9545-d3427b721bd4)
+
+### Changing the model in the Blueprint
+
+In the blueprint made in Part 1, there are now some adjustments to make now that the model is ready. First, the mesh itself needs to change. On the top level component, change out the mesh.
+
+![image](https://github.com/usenapati/Transfusion_VR/assets/35875002/a76169f9-c758-4a90-8e82-fde36f4ebff2)
+
+You'll also need to adjust the transforms of the slice plane and stab plane components. These are used for hit detection.
