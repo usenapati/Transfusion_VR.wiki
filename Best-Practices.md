@@ -26,7 +26,7 @@ This means folders like `Content>Transfusion>Materials` are more for "generic" a
 | Behavior Tree         | `BT_`     |            |
 | Blackboard            | `BB_`     |            |
 | Blueprint             | `BP_`     |            |
-| Color Curve           | `Curve_`  | Little non-standard but already consistent in the proejct           |
+| Color Curve           | `Curve_`  | Little non-standard but already consistent in the project           |
 | Enum                  | `E_`      |            |
 | Haptic Feedback Curve | `HF_`     |            |
 | Haptic Sound Curve    | `HS_`     | Could use `H_` for all haptics, but this method separates the different types |
